@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Archivo_Black, Space_Grotesk, Space_Mono } from "next/font/google";
 import { THEME_INIT_SCRIPT } from "@/lib/theme-init";
 import "./globals.css";
@@ -65,6 +66,11 @@ export default function RootLayout({
         </a>
         {children}
         <div aria-hidden className="grain" />
+        <Script
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "586e94775e0b454ab721eb7ce18d7e39"}'
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
